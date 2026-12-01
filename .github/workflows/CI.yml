@@ -8,16 +8,16 @@ jobs:
       matrix:
         ruby:
           - head
+          - "4.0"
+          - "3.4"
           - "3.3"
-          - "3.2"
-          - "3.1"
-          - "jruby-9.4.8.0"
+          - jruby
         os:
           - ubuntu
           - macos
     steps:
       - name: Set Up Gems
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
       - name: Install Geos (Linux)
         if: matrix.os == 'ubuntu'
         run: |

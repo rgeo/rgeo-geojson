@@ -1,3 +1,7 @@
+### Unreleased
+
+* Require Ruby 3.3 or later
+
 ### 2.2.0 / 2024-07-22
 
 * Delegation to inner geometry for a feature (#53)
