@@ -329,4 +329,26 @@ class BasicTest < Minitest::Test # :nodoc:
       feature_collection.to_geojson
     )
   end
+  def test_decode_blank_string
+    assert_nil(RGeo::GeoJSON.decode("", geo_factory: @geo_factory))
+    assert_nil(RGeo::GeoJSON.decode("  \n", geo_factory: @geo_factory))
+  end
+
+  def test_decode_io
+    reader, writer = IO.pipe
+    writer.write(%({"type":"Point","coordinates":[1,2]}))
+    writer.close
+    assert_equal "POINT (1.0 2.0)", RGeo::GeoJSON.decode(reader, geo_factory: @geo_factory).as_text
+  ensure
+    reader&.close
+  end
+
+  def test_decode_invalid_json_raises
+    assert_raises(JSON::ParserError) { RGeo::GeoJSON.decode("{bad", geo_factory: @geo_factory) }
+  end
+
+  def test_to_geojson_round_trip
+    point = @geo_factory.point(10, 20)
+    assert_equal point, RGeo::GeoJSON.decode(point.to_geojson, geo_factory: @geo_factory)
+  end
 end

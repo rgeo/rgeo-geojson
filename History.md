@@ -1,6 +1,7 @@
 ### Unreleased
 
 * Require Ruby 3.3 or later
+* Use the standard json library instead of MultiJson
 
 ### 2.2.0 / 2024-07-22
 
