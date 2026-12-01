@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "json_adapter"
+
 module RGeo
   # This module serves to provide handy methods when using GeoJSON. The methods
   # provided eases the passage between entities and GeoJSON String/Hash.
@@ -12,7 +14,7 @@ module RGeo
 
     # Convert a geometry to a GeoJSON String
     def to_geojson
-      ::MultiJson.dump(as_geojson)
+      RGeo::GeoJSON::JsonAdapter.generate(as_geojson)
     end
     alias to_json to_geojson
   end
@@ -33,7 +35,7 @@ module RGeo
 
       # Convert a geometry to a GeoJSON String
       def to_geojson
-        ::MultiJson.dump(as_geojson)
+        RGeo::GeoJSON::JsonAdapter.generate(as_geojson)
       end
       alias to_json to_geojson
     end
